@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.runtime/
+.venv/
+.pytest_cache/
+dist/
+docs/review-package.txt
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

@@ -1,0 +1,16 @@
+[general]
+name=AgroPlan
+description=Independent agricultural tools: DTM preparation, point reduction, machine line editing and runoff.
+about=35 ferramentas independentes de planejamento agrícola. Importe e valide pontos, gere MDT TIN/IDW com máscara opcional, reduza pontos e resolução, suavize MDT e linhas, simplifique trajetórias e prepare dados topográficos. Inclui limites, cabeceiras, rastros e hidrologia. GRASS e PDAL são opcionais por ferramenta. Sem sequência obrigatória ou alteração dos originais. Exportação vetorial neutra, sem homologação de comandos para monitores.
+version=0.2.0
+qgisMinimumVersion=3.40
+qgisMaximumVersion=4.99
+author=Ghirghi Systems
+email=
+category=Vector
+icon=icon.svg
+hasProcessingProvider=yes
+experimental=True
+deprecated=False
+license=GPL-3.0-or-later
+tags=agriculture,precision farming,tramlines,terrain,hydrology,guidance

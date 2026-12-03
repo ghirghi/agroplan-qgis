@@ -1,0 +1,10 @@
+[project]
+name = "agroplan-qgis"
+version = "0.2.0"
+description = "Independent agricultural planning tools for QGIS"
+requires-python = ">=3.9"
+license = "GPL-3.0-or-later"
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"

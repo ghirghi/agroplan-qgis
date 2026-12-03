@@ -1,0 +1,259 @@
+{
+  "type": "FeatureCollection",
+  "name": "linhas_semeadura",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:31983"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "row_id": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400047.5,
+            7500000
+          ],
+          [
+            400047.5,
+            7500120
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row_id": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400048.0,
+            7500000
+          ],
+          [
+            400048.0,
+            7500120
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row_id": 3
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400048.5,
+            7500000
+          ],
+          [
+            400048.5,
+            7500120
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row_id": 4
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400049.0,
+            7500000
+          ],
+          [
+            400049.0,
+            7500120
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row_id": 5
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400049.5,
+            7500000
+          ],
+          [
+            400049.5,
+            7500120
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row_id": 6
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400050.0,
+            7500000
+          ],
+          [
+            400050.0,
+            7500120
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row_id": 7
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400050.5,
+            7500000
+          ],
+          [
+            400050.5,
+            7500120
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row_id": 8
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400051.0,
+            7500000
+          ],
+          [
+            400051.0,
+            7500120
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row_id": 9
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400051.5,
+            7500000
+          ],
+          [
+            400051.5,
+            7500120
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row_id": 10
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400052.0,
+            7500000
+          ],
+          [
+            400052.0,
+            7500120
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row_id": 11
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400052.5,
+            7500000
+          ],
+          [
+            400052.5,
+            7500120
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row_id": 12
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400053.0,
+            7500000
+          ],
+          [
+            400053.0,
+            7500120
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row_id": 13
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400053.5,
+            7500000
+          ],
+          [
+            400053.5,
+            7500120
+          ]
+        ]
+      }
+    }
+  ]
+}

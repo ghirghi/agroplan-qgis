@@ -1,0 +1,45 @@
+{
+  "type": "FeatureCollection",
+  "name": "talhao",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:31983"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "talhao": "Demonstração sintética"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              400000,
+              7500000
+            ],
+            [
+              400200,
+              7500000
+            ],
+            [
+              400200,
+              7500120
+            ],
+            [
+              400000,
+              7500120
+            ],
+            [
+              400000,
+              7500000
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "type": "FeatureCollection",
+  "name": "pulverizador",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:31983"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "pass_id": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400050,
+            7500000
+          ],
+          [
+            400050,
+            7500120
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pass_id": 2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            400086,
+            7500000
+          ],
+          [
+            400086,
+            7500120
+          ]
+        ]
+      }
+    }
+  ]
+}
