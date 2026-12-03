@@ -26,6 +26,8 @@ class AgroPlanProvider(QgsProcessingProvider):
         from .algorithms.hydrology import WatershedAlgorithm, SurfaceStorageAlgorithm
         from .algorithms.orientation import PlantingOrientationAlgorithm
         from .algorithms.export import ExportLayerAlgorithm
+        from .algorithms.machine_export import (ExportIsoxmlAlgorithm, ExportGen4Algorithm,
+                                                ExportAggpsAlgorithm, ExportCn1Algorithm)
         from .algorithms.points import (ImportXyzAlgorithm, ValidatePointsAlgorithm, ReducePointsAlgorithm,
                                         PointOutliersAlgorithm, PointDensityAlgorithm)
         from .algorithms.raster_tools import (ResampleDtmAlgorithm, SmoothDtmAlgorithm, ClipDtmAlgorithm,
@@ -40,6 +42,7 @@ class AgroPlanProvider(QgsProcessingProvider):
                           ContoursAlgorithm, SlopeAspectAlgorithm, LineProfileAlgorithm,
                           SoilWaterAlgorithm, WatershedAlgorithm, SurfaceStorageAlgorithm,
                           PlantingOrientationAlgorithm, ExportLayerAlgorithm,
+                          ExportIsoxmlAlgorithm, ExportGen4Algorithm, ExportAggpsAlgorithm, ExportCn1Algorithm,
                           ImportXyzAlgorithm, ValidatePointsAlgorithm, ReducePointsAlgorithm,
                           PointOutliersAlgorithm, PointDensityAlgorithm,
                           ResampleDtmAlgorithm, SmoothDtmAlgorithm, ClipDtmAlgorithm, MosaicDtmAlgorithm,

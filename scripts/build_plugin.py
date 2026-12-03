@@ -34,7 +34,8 @@ def build_source(destination=None):
     for directory in ('agroplan', 'tests', 'scripts', 'examples', 'docs'):
         files.extend((ROOT / directory).rglob('*'))
     files.extend(ROOT / name for name in ('README.md', 'CHANGELOG.md', 'LICENSE', 'pyproject.toml',
-                                          'VALIDATION.md', 'PROGRESS.md', 'PROGRESS-TOPOGRAPHY.md', '.gitignore'))
+                                          'VALIDATION.md', 'PROGRESS.md', 'PROGRESS-TOPOGRAPHY.md',
+                                          'THIRD_PARTY.md', '.gitignore', '.gitattributes'))
     with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as package:
         for file in sorted(set(files)):
             if (file.is_file() and '__pycache__' not in file.parts

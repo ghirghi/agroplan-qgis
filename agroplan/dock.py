@@ -44,7 +44,7 @@ class AgroPlanDock(QDockWidget):
         layout.addWidget(self.execute)
         compatibility = QPushButton('Exportação e compatibilidade com máquinas')
         layout.addWidget(compatibility)
-        interchange = QPushButton('Consultar LK-Technik Path Planner')
+        interchange = QPushButton('Origem dos exportadores: LK-Technik')
         layout.addWidget(interchange)
         self.setWidget(body)
         self.search.textChanged.connect(self.refresh_tools)
@@ -112,6 +112,7 @@ class AgroPlanDock(QDockWidget):
             'A ferramenta Exportar camada salva geometrias em GeoPackage, GeoJSON ou Shapefile.\n\n'
             'Linhas de orientação, limites e comandos de desligamento são saídas distintas. '
             'O comando de desligamento depende de monitor, firmware, ativações e plantadeira.\n\n'
-            'Para intercâmbio de limites e linhas de orientação, avalie o LK-Technik Path Planner '
-            'no gerenciador de complementos do QGIS. Valide a importação no terminal alvo. '
+            'ISOXML v3/v4, John Deere Gen4, AgGPS e CNH CN1 estão incorporados na categoria Intercâmbio. '
+            'Escolha uma ferramenta diretamente; outro plugin não precisa estar instalado. '
+            'Stara proprietário não está implementado. Valide a importação no terminal alvo. '
             'O AgroPlan não envia comandos diretamente às máquinas.')

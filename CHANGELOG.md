@@ -1,5 +1,13 @@
 # Histórico
 
+## 0.3.0 — 2026-12-02
+
+- Incorporados os exportadores GPL do LK-Technik Path Planner 2.3.0 (commit fixado e licença/créditos incluídos).
+- Quatro ferramentas independentes: ISOXML v3.3/v4.3, John Deere Gen4, AgGPS e CNH CN1. Catálogo total: 39 ferramentas.
+- Camadas externas e seleção aceitas, reprojeção WGS84, nomes de cliente/fazenda/talhão e campos de nomes opcionais; projeto privado sem modificar o projeto aberto.
+- Pacote ZIP transacional com manifesto. CN1 rejeita limites desconectados, registra truncamentos de nomes e conversão de ilhas em obstáculos.
+- Sem instalar outro complemento e sem novas dependências; comandos de desligamento individual e formato proprietário Stara não são afirmados.
+
 ## 0.2.0 — 2026-12-02
 
 - Acrescentadas 22 ferramentas, totalizando 35, todas independentes.

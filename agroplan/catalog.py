@@ -96,6 +96,18 @@ TOOLS = (
     ToolSpec('export_layer', 'Exportar camada de planejamento', 'Intercâmbio',
              'Salvar uma camada vetorial em GeoPackage, GeoJSON ou Shapefile.',
              ('Qualquer camada vetorial',)),
+    ToolSpec('export_isoxml', 'Exportar ISOXML v3/v4 para monitor', 'Intercâmbio',
+             'Gerar TASKDATA com limites, orientação e obstáculos; ISOXML v3.3 ou v4.3.',
+             ('Camadas externas opcionais de limites, linhas e obstáculos',)),
+    ToolSpec('export_gen4', 'Exportar John Deere Gen4', 'Intercâmbio',
+             'Gerar MasterData.xml e SpatialFiles com orientação e limites.',
+             ('Camadas externas opcionais de limites, linhas e obstáculos',)),
+    ToolSpec('export_aggps', 'Exportar AgGPS — Trimble / Case / New Holland', 'Intercâmbio',
+             'Gerar AgGPS/Data com boundary, swaths e obstáculos em Shapefile.',
+             ('Camadas externas opcionais de limites, linhas e obstáculos',)),
+    ToolSpec('export_cn1', 'Exportar CNH CN1 — Case IH / New Holland', 'Intercâmbio',
+             'Gerar CN1 com limites, orientação e obstáculos, sem descartar partes silenciosamente.',
+             ('Camadas externas opcionais de limites, linhas e obstáculos',)),
 )
 
 

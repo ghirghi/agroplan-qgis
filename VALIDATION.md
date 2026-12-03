@@ -1,4 +1,4 @@
-# Validação do AgroPlan 0.2.0
+# Validação do AgroPlan 0.3.0
 
 Data: 2026-12-02.
 
@@ -11,7 +11,7 @@ Data: 2026-12-02.
 
 ## Resultado da suíte final
 
-**135 testes aprovados; 0 falhas; 0 erros; 0 testes pulados. Código de saída do processo: 0.**
+**147 testes aprovados; 0 falhas; 0 erros; 0 testes pulados. Código de saída do processo: 0.**
 
 Comando executado no ambiente QGIS configurado:
 
@@ -19,12 +19,20 @@ Comando executado no ambiente QGIS configurado:
 python-qgis-ltr.bat scripts/run_qgis_tests.py --require-grass --require-pdal
 ```
 
-O comando exige presença real de `r.lake`, `r.watershed`, `pdal:filter` e `pdal:exportrastertin` antes de iniciar. A saída completa da execução local está em `.runtime/release02.log`; os fontes dos testes integram o ZIP de código-fonte. As instruções de ambiente estão em `docs/runtime-report.md`. O baseline 0.1.0 tinha 63 testes aprovados, preservados nesta expansão.
+O comando exige presença real de `r.lake`, `r.watershed`, `pdal:filter` e `pdal:exportrastertin` antes de iniciar. A saída completa da execução local está em `.runtime/release03.log`; os fontes dos testes integram o ZIP de código-fonte. As instruções de ambiente estão em `docs/runtime-report.md`. O baseline 0.2.0 tinha 135 testes aprovados, preservados nesta expansão.
+
+## Exportadores incorporados na 0.3.0
+
+Doze testes adicionais cobrem os cinco formatos (ISOXML v3.3/v4.3, Gen4, AgGPS, CN1): leitura estrutural, nomes e referências, seleção, linhas sem limite, multipartes, reprojeção UTM/WGS84, anéis internos, nomes máximos ISOXML, IDs CN1 distintos por talhão e área ISOXML pela união dos limites. Também verificam rejeição de obstáculos CN1 com ilhas e limites desconectados, colisão com ZIP de entrada e cancelamento durante empacotamento sem substituir a saída anterior.
+
+Os XMLs produzidos passaram nos esquemas oficiais `ISO11783_TaskFile_V3-3.xsd` e `ISO11783_TaskFile_V4-3.xsd`/`ISO11783_Common_V4-3.xsd`, obtidos na [base oficial ISOBUS](https://www.isobus.net/isobus/file/supportingDocuments). Os XSDs são usados localmente em `.runtime`, sem redistribuição nem dependência do plugin.
+
+Os cinco exportadores também foram executados a partir do ZIP instalável extraído em diretório isolado, comprovando a inclusão dos módulos, licença e aviso de origem. Os ZIPs gerados tiveram a integridade verificada. Registro local: `.runtime/native-export-package.log`. Não houve teste físico de aceitação em monitores ou homologação de controle individual de plantio.
 
 ## Comportamentos verificados
 
 - Catálogo independente, busca com/sem acentos, seleção direta de rastros e abertura do painel sem camadas ou histórico.
-- Registro de todos os 35 algoritmos, carga/descarga e recarga do plugin.
+- Registro de todos os 39 algoritmos, carga/descarga e recarga do plugin.
 - Área operacional, cabeceira, ilhas, multipartes, seleção de feições e reprojeção de obstáculos/referências.
 - Paralelas AB com fase global; fase retornada pelo comparador reproduzindo contagem e comprimento das passadas.
 - Curvas com verificação de raio nos trechos que restam após o recorte.

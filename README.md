@@ -1,4 +1,4 @@
-# AgroPlan 0.2.0 para QGIS
+# AgroPlan 0.3.0 para QGIS
 
 Plugin de planejamento agrícola com ferramentas independentes. Escolha uma ferramenta no painel ou na Caixa de Ferramentas de Processamento. **Não há sequência obrigatória, etapas bloqueadas ou necessidade de usar todas as funções.** Camadas existentes e produzidas por outros programas são aceitas.
 
@@ -6,7 +6,7 @@ Plugin de planejamento agrícola com ferramentas independentes. Escolha uma ferr
 
 1. Use QGIS 3.40 ou superior. O pacote utiliza `qgis.PyQt` para compatibilidade Qt5/Qt6; a versão efetivamente testada está em `VALIDATION.md`.
 2. Abra **Complementos → Gerenciar e instalar complementos → Instalar a partir de ZIP**.
-3. Selecione `dist/agroplan-0.2.0.zip` e ative **AgroPlan**. Se atualizar uma versão já carregada, reinicie o QGIS após instalar.
+3. Gere o instalador com `python scripts/build_plugin.py`, selecione `dist/agroplan-0.3.0.zip` e ative **AgroPlan**. Se atualizar uma versão já carregada, reinicie o QGIS após instalar.
 4. Abra **Complementos → AgroPlan → AgroPlan — ferramentas agrícolas**, ou procure `AgroPlan` na Caixa de Ferramentas de Processamento.
 
 Para uso local basta o ZIP. O pacote não foi publicado no repositório público QGIS.
@@ -33,7 +33,7 @@ Cada diálogo apresenta os seus próprios parâmetros e ajuda. Os algoritmos tam
 
 ## Preparação topográfica acrescentada na versão 0.2
 
-O catálogo reúne **35 ferramentas independentes**. Além das ferramentas agrícolas acima, inclui:
+O catálogo reúne **39 ferramentas independentes**. Além das ferramentas agrícolas acima, inclui:
 
 | Função | Uso |
 |---|---|
@@ -110,9 +110,24 @@ PDAL é opcional para extrair solo LAS/LAZ e gerar seu MDT; GRASS é opcional pa
 
 Esta entrega gera dados e geometrias de planejamento. **O mapa de exclusão não constitui um comando de desligamento homologado para todos os monitores.** Granularidade de controle (linha/seção), atrasos de acionamento, velocidade, firmware e ativações precisam ser verificados no equipamento alvo.
 
-Para intercâmbio de linhas de orientação e limites, o **LK-Technik Path Planner** é um complemento independente a avaliar no gerenciador do QGIS. Ele declara ISOXML, John Deere Gen4, AgGPS e CNH CN1. O AgroPlan não importa seus módulos internos nem aciona máquinas.
+O AgroPlan incorpora os serializadores GPL do [LK-Technik Path Planner 2.3.0](https://github.com/lktechnikmold/lk_technik_path_planner), sem exigir sua instalação. Quatro ferramentas independentes estão na categoria **Intercâmbio**:
 
-O botão **Consultar LK-Technik Path Planner** abre sua página oficial. Instalação e execução desse complemento continuam sendo escolhas independentes do usuário.
+| Ferramenta | Estrutura no ZIP | Dados |
+|---|---|---|
+| Exportar ISOXML v3/v4 | `TASKDATA/TASKDATA.XML`, escolha v3.3 ou v4.3 | Limites, linhas de orientação e obstáculos |
+| Exportar John Deere Gen4 | `Gen4/MasterData.xml` e `Gen4/SpatialFiles/` | Limites, linhas AB/curvas e obstáculos |
+| Exportar AgGPS | `AgGPS/Data/Cliente/Fazenda/Talhão/`, Shapefiles | Limites, passadas e obstáculos |
+| Exportar CNH CN1 | Pasta `<ID>.cn1`, arquivos de cadastro, `.bnd`, `.ags`, `.wob` | Case IH/Steyr AFS Pro 700 e New Holland IntelliView 4, conforme formato do terminal |
+
+Informe cliente, fazenda e talhão. Acrescente uma ou mais camadas existentes: limites, linhas, obstáculos de área ou pontos. Nenhuma outra ferramenta precisa ser executada. **Todas as entradas da chamada são associadas ao mesmo talhão**, sem recorte ou associação espacial automática; para vários talhões, use o lote do Processing. Campos de nome são opcionais. A seleção Processing é respeitada e SRCs diferentes são reprojetados para WGS84. O projeto aberto e as camadas de origem são preservados.
+
+O ZIP contém a estrutura nativa e um `agroplan-manifest.json`. Extraia preservando as pastas para transferir ao dispositivo segundo as instruções do monitor; o terminal pode exigir copiar somente a pasta nativa. A publicação é atômica: erro ou cancelamento não substitui o ZIP anterior. O limite de processamento é um milhão de vértices; use a simplificação de linhas ou separe os dados quando necessário.
+
+CN1 aceita apenas um limite externo conectado por talhão: partes separadas geram erro em vez de perder dados. Ilhas do limite viram obstáculos; obstáculos de área com ilhas precisam ser decompostos antes de exportar CN1. Nomes CN1 são adaptados a até 18 bytes ASCII, com aviso e registro no manifesto. ISOXML aceita nomes de até 32 caracteres; valores maiores são recusados sem truncamento silencioso. Os outros formatos preservam anéis internos. Linhas/pontos multipartes são separados em elementos individuais. As saídas são 2D; curvas Gen4 recebem o mínimo de cinco vértices exigido pelo serializador. A suavização e simplificação continuam sendo ferramentas independentes.
+
+**Escolha pelo formato suportado pelo modelo e firmware, não apenas pela marca.** ISOXML pode atender terminais HORSCH que o aceitam; formato proprietário Stara não foi implementado. Os exportadores incorporados transportam orientação/limites/obstáculos, sem converter segmentos de exclusão em comandos de desligamento individual. A exportação vetorial neutra continua disponível para os demais fluxos. Não houve teste físico em monitores.
+
+Créditos, licença GPL, commit de origem e adaptações: [THIRD_PARTY.md](THIRD_PARTY.md) e [NOTICE dos exportadores](agroplan/vendor/lk_export/NOTICE.md). O botão de origem no painel abre a página do projeto original.
 
 O diálogo **Exportar camada** permite registrar destino **HORSCH, John Deere, Case IH ou Stara**, modelo/firmware do monitor e o campo identificador da linha individual em um manifesto JSON opcional. O manifesto acompanha o arquivo vetorial e registra o que ainda precisa ser validado; a escolha da marca não realiza uma conversão para seu formato nativo. Modelos exatos de monitor e firmware ainda não foram informados.
 

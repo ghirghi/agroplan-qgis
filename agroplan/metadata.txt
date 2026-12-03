@@ -1,8 +1,8 @@
 [general]
 name=AgroPlan
-description=Independent agricultural tools: DTM preparation, point reduction, machine line editing and runoff.
-about=35 ferramentas independentes de planejamento agrícola. Importe e valide pontos, gere MDT TIN/IDW com máscara opcional, reduza pontos e resolução, suavize MDT e linhas, simplifique trajetórias e prepare dados topográficos. Inclui limites, cabeceiras, rastros e hidrologia. GRASS e PDAL são opcionais por ferramenta. Sem sequência obrigatória ou alteração dos originais. Exportação vetorial neutra, sem homologação de comandos para monitores.
-version=0.2.0
+description=Independent agricultural tools with DTM, guidance, runoff and ISOXML/Gen4/AgGPS/CN1 export.
+about=39 ferramentas independentes de planejamento agrícola. Inclui MDT, pontos, suavização e simplificação de linhas, limites, cabeceiras, rastros e hidrologia. Exportadores incorporados ISOXML v3/v4, John Deere Gen4, AgGPS e CNH CN1 para limites/orientação/obstáculos; sem homologação de desligamento individual. GRASS e PDAL são opcionais por ferramenta. Sem sequência obrigatória ou alteração dos originais.
+version=0.3.0
 qgisMinimumVersion=3.40
 qgisMaximumVersion=4.99
 author=Ghirghi Systems
@@ -13,4 +13,7 @@ hasProcessingProvider=yes
 experimental=True
 deprecated=False
 license=GPL-3.0-or-later
+repository=https://github.com/ghirghi/agroplan-qgis
+tracker=https://github.com/ghirghi/agroplan-qgis/issues
+homepage=https://github.com/ghirghi/agroplan-qgis
 tags=agriculture,precision farming,tramlines,terrain,hydrology,guidance
